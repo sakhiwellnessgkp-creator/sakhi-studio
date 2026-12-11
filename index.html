@@ -1,273 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sakhi Wellness Studio • Gorakhpur</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        :root {
-            --deep-plum: #24072E;
-            --orchid: #E07BE0;
-            --orchid-dark: #A838B8;
-            --pearl: #FFFFFF;
-            --gold: #FFD700;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background: radial-gradient(circle at 50% 0%, #5A1873 0%, #14021C 100%);
-            color: var(--pearl);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 14px;
-            overflow-x: hidden;
-            perspective: 1200px;
-        }
-        .particles {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .particle {
-            position: absolute;
-            background: radial-gradient(circle, rgba(240,155,240,0.75) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: floatUp 9s infinite linear;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(110vh) scale(0.4); opacity: 0; }
-            50% { opacity: 0.9; }
-            100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
-        }
-        .app-shell {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 410px;
-            background: linear-gradient(155deg, rgba(72, 22, 92, 0.9) 0%, rgba(25, 4, 34, 0.96) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(240, 155, 240, 0.5);
-            border-radius: 30px;
-            padding: 26px 20px;
-            box-shadow: 0 30px 65px rgba(0, 0, 0, 0.8), 0 0 25px rgba(224, 123, 224, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.4);
-            transform-style: preserve-3d;
-            transition: transform 0.15s ease-out;
-            animation: entrance3D 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-        @keyframes entrance3D {
-            from { opacity: 0; transform: translateY(35px) rotateX(12deg) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
-        }
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(240, 155, 240, 0.35);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: #F8BBD0;
-            margin-bottom: 14px;
-        }
-        .dot {
-            width: 7px;
-            height: 7px;
-            background: #00E676;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #00E676;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.5); opacity: 0.5; }
-        }
-        .flower-spin {
-            display: inline-block;
-            animation: spin 10s linear infinite;
-        }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        .brand-title {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-shadow: 0 4px 18px rgba(224, 123, 224, 0.7);
-        }
-        .sub-title {
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: #F3E5F5;
-            margin-top: 4px;
-        }
-        .location {
-            font-size: 12px;
-            letter-spacing: 1.5px;
-            color: #E1BEE7;
-            margin-top: 8px;
-        }
-        .tagline {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            color: #CE93D8;
-            padding: 12px 0 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            margin-bottom: 18px;
-        }
-        .view {
-            display: none;
-            animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .view.active { display: block; }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(15px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .welcome { font-size: 21px; font-weight: 700; margin-bottom: 6px; text-align: center; }
-        .desc-main { font-size: 13.5px; color: #F3E5F5; margin-bottom: 6px; text-align: center; }
-        .desc-sub { font-size: 11.5px; color: #D1C4E9; margin-bottom: 22px; text-align: center; }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 13px;
-            margin-bottom: 22px;
-        }
-        .btn-3d {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, #F3A1F3 0%, #C44ED4 100%);
-            color: #1A0321;
-            border: none;
-            font-weight: 700;
-            font-size: 12.5px;
-            padding: 14px 8px;
-            border-radius: 50px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 5px 0 #761D85, 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.75);
-            transition: transform 0.1s, box-shadow 0.1s;
-        }
-        .btn-3d::after {
-            content: "";
-            position: absolute;
-            top: 0; left: -120%;
-            width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
-            transform: skewX(-25deg);
-            animation: shine 4s infinite;
-        }
-        @keyframes shine {
-            0% { left: -120%; }
-            22% { left: 160%; }
-            100% { left: 160%; }
-        }
-        .btn-3d:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #761D85, 0 4px 10px rgba(0, 0, 0, 0.4);
-        }
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-        .back-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #FFF;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .page-title { font-size: 17px; font-weight: 700; color: #F8BBD0; }
-        .service-item {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(240, 155, 240, 0.3);
-            border-radius: 16px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-            text-align: left;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-        .service-item h4 { font-size: 14px; color: #FFF; margin-bottom: 3px; }
-        .service-item p { font-size: 11.5px; color: #D1C4E9; }
-        .price-tag {
-            background: linear-gradient(135deg, #F3A1F3, #C44ED4);
-            color: #1A0321;
-            font-weight: 800;
-            font-size: 13px;
-            padding: 6px 12px;
-            border-radius: 12px;
-            white-space: nowrap;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-        }
-        .info-box {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(240, 155, 240, 0.3);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 14px;
-            text-align: left;
-            font-size: 13px;
-            line-height: 1.6;
-            color: #F3E5F5;
-        }
-        .form-group { margin-bottom: 12px; text-align: left; }
-        .form-group label { display: block; font-size: 11.5px; color: #E1BEE7; margin-bottom: 5px; font-weight: 600; }
-        .form-control {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(240, 155, 240, 0.45);
-            border-radius: 12px;
-            padding: 11px 12px;
-            color: #FFF;
-            font-size: 13px;
-            outline: none;
-        }
-        .form-control::placeholder { color: rgba(255, 255, 255, 0.5); }
-        .form-control option { background: #2B0B36; color: #FFF; }
-        .footer-note {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            color: #E1BEE7;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sakhi Wellness Studio • Gorakhpur</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0%,#5A1873 0%,#14021C 100%);color:#FFF;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:14px;overflow-x:hidden;perspective:1200px}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;background:radial-gradient(circle,rgba(240,155,240,.75) 0%,transparent 70%);border-radius:50%;animation:floatUp 9s infinite linear}
+@keyframes floatUp{0%{transform:translateY(110vh) scale(.4);opacity:0}50%{opacity:.9}100%{transform:translateY(-10vh) scale(1.3);opacity:0}}
+.app-shell{position:relative;z-index:1;width:100%;max-width:410px;background:linear-gradient(155deg,rgba(72,22,92,.9) 0%,rgba(25,4,34,.96) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid rgba(240,155,240,.5);border-radius:30px;padding:26px 20px;box-shadow:0 30px 65px rgba(0,0,0,.8),0 0 25px rgba(224,123,224,.25),inset 0 1px 2px rgba(255,255,255,.4);transform-style:preserve-3d;transition:transform .15s ease-out;animation:entrance3D .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes entrance3D{from{opacity:0;transform:translateY(35px) rotateX(12deg) scale(.95)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+.status-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(240,155,240,.35);padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;color:#F8BBD0;margin-bottom:14px}
+.dot{width:7px;height:7px;background:#00E676;border-radius:50%;box-shadow:0 0 10px #00E676;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.flower-spin{display:inline-block;animation:spin 10s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.brand-title{font-size:26px;font-weight:800;letter-spacing:1.5px;text-shadow:0 4px 18px rgba(224,123,224,.7)}
+.sub-title{font-size:14px;font-weight:700;letter-spacing:3px;color:#F3E5F5;margin-top:4px}
+.location{font-size:12px;letter-spacing:1.5px;color:#E1BEE7;margin-top:8px}
+.tagline{font-size:10px;font-weight:700;letter-spacing:2.5px;color:#CE93D8;padding:12px 0 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:18px}
+.view{display:none;animation:slideIn .35s cubic-bezier(.16,1,.3,1)}
+.view.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.welcome{font-size:21px;font-weight:700;margin-bottom:6px;text-align:center}
+.desc-main{font-size:13.5px;color:#F3E5F5;margin-bottom:6px;text-align:center}
+.desc-sub{font-size:11.5px;color:#D1C4E9;margin-bottom:22px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:22px}
+.btn-3d{position:relative;overflow:hidden;background:linear-gradient(180deg,#F3A1F3 0%,#C44ED4 100%);color:#1A0321;border:none;font-weight:700;font-size:12.5px;padding:14px 8px;border-radius:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 #761D85,0 10px 20px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.75);transition:transform .1s,box-shadow .1s}
+.btn-3d::after{content:"";position:absolute;top:0;left:-120%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-25deg);animation:shine 4s infinite}
+@keyframes shine{0%{left:-120%}22%{left:160%}100%{left:160%}}
+.btn-3d:active{transform:translateY(4px);box-shadow:0 1px 0 #761D85,0 4px 10px rgba(0,0,0,.4)}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.back-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#FFF;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
+.page-title{font-size:17px;font-weight:700;color:#F8BBD0}
+.service-item{background:rgba(255,255,255,.08);border:1px solid rgba(240,155,240,.3);border-radius:16px;padding:12px 14px;margin-bottom:10px;text-align:left;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.service-item h4{font-size:14px;color:#FFF;margin-bottom:3px}
+.service-item p{font-size:11.5px;color:#D1C4E9}
+.price-tag{background:linear-gradient(135deg,#F3A1F3,#C44ED4);color:#1A0321;font-weight:800;font-size:13px;padding:6px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.info-box{background:rgba(255,255,255,.08);border:1px solid rgba(240,155,240,.3);border-radius:16px;padding:14px;margin-bottom:14px;text-align:left;font-size:13px;line-height:1.6;color:#F3E5F5}
+.form-group{margin-bottom:12px;text-align:left}
+.form-group label{display:block;font-size:11.5px;color:#E1BEE7;margin-bottom:5px;font-weight:600}
+.form-control{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(240,155,240,.45);border-radius:12px;padding:11px 12px;color:#FFF;font-size:13px;outline:none}
+.form-control::placeholder{color:rgba(255,255,255,.5)}
+.footer-note{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#E1BEE7;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);text-align:center}
+.srv-opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(240,155,240,.35);color:#FFF;padding:10px 12px;border-radius:12px;margin-bottom:6px;font-size:12.5px;cursor:pointer}
+.srv-opt.selected{background:linear-gradient(135deg,#F3A1F3,#C44ED4);color:#1A0321;font-weight:700;border-color:#FFF}
+</style>
 </head>
 <body>
-    <div class="particles" id="particles"></div>
-    <div class="app-shell" id="tiltCard">
-        <div style="text-align: center;">
-            <div class="status-pill"><span class="dot"></span> HOME VISIT AVAILABLE NOW</div>
-            <div class="brand-title"><span class="flower-spin">🌸</span> SAKHI <span class="flower-spin">🌸</span></div>
-            <div class="sub-title">WELLNESS STUDIO</div>
-            <div class="location">📍 GORAKHPUR</div>
-            <div class="tagline">LUXURY • COMFORT • CARE</div>
-        </div>
-
-        <div id="homeView" class="view active">
+<div class="particles" id="particles"></div>
+<div class="app-shell" id="tiltCard">
+<div style="text-align:center">
+<div class="status-pill"><span class="dot"></span> HOME VISIT AVAILABLE NOW</div>
+<div class="brand-title"><span class="flower-spin">🌸</span> SAKHI <span class="flower-spin">🌸</span></div>
+<div class="sub-title">WELLNESS STUDIO</div>
+<div class="location">📍 GORAKHPUR</div>
+<div class="tagline">LUXURY • COMFORT • CARE</div>
+</div>
+<div id="homeView" class="view active">
+<div class="welcome">Welcome, Beautiful! 🌸</div>
+<div class="desc-main">Your personal wellness experience begins here. ✨</div>
+<div class="desc-sub">Premium Home Visit Wellness Services in Gorakhpur.</div>
+<div class="grid">
+<button class="btn-3d" onclick="openView('bookView')">🌷 Book Appointment</button>
+<button class="btn-3d" onclick="openView('servicesView')">💆‍♀️ Our Services</button>
+<button class="btn-3d" onclick="openView('servicesView')">💎 Price & Packages</button>
+<button class="btn-3d" onclick="openView('homeVisitView')">📍 Home Visit</button>
+<button class="btn-3d" onclick="directChat('Hello! Mujhe apni booking ka status check karna hai.')">📑 My Booking</button>
+<button class="btn-3d" onclick="directChat('Hello Sakhi Wellness Studio! Mujhe enquiry karni hai.')">💌 Contact Us</button>
+<button class="btn-3d" onclick="openView('offersView')">⭐ Special Offers</button>
+<button class="btn-3d" onclick="directChat('Hello! Mujhe help aur support chahiye.')">🌺 Help & Support</button>
+</div>
+</div>
+<div id="servicesView" class="view">
+<div class="page-header"><button class="back-btn" onclick="openView('homeView')">← Back</button><div class="page-title">💆‍♀️ Services & Rates</div></div>
+<div class="service-item"><div><h4>1. Head Relaxation</h4><p>Soothing head & scalp stress relief</p></div><div class="price-tag">₹299</div></div>
+<div class="service-item"><div><h4>2. Foot Relaxation</h4><p>Calming foot pressure & tired-feet care</p></div><div class="price-tag">₹299</div></div>
+<div class="service-item"><div><h4>3. Back & Shoulder</h4><p>Deep tension release for upper body</p></div><div class="price-tag">₹499</div></div>
+<div class="service-item"><div><h4>4. Relaxation Session</h4><p>Complete full-comfort signature session</p></div><div class="price-tag">₹999</div></div>
+<button class="btn-3d" style="width:100%;margin-top:8px;margin-bottom:18px" onclick="openView('bookView')">🌷 Book Appointment Now</button>
+</div>
+<div id="homeVisitView" class="view">
+<div class="page-header"><button class="back-btn" onclick="openView('homeView')">← Back</button><div class="page-title">📍 Home Visit Info</div></div>
+<div class="info-box"><strong style="color:#F8BBD0">100% Safe & Hygienic Home Service</strong><br><br>• Trained & Verified Professionals<br>• Fresh Disposable Sheets & Premium Oils<br>• Doorstep Service Across Gorakhpur<br>• Timing: 10:00 AM – 8:00 PM</div>
+<button class="btn-3d" style="width:100%;margin-bottom:18px" onclick="openView('bookView')">📍 Schedule Home Visit</button>
+</div>
+<div id="offersView" class="view">
+<div class="page-header"><button class="back-btn" onclick="openView('homeView')">← Back</button><div class="page-title">⭐ Special Offers</div></div>
+<div class="info-box"><strong style="color:#FFD700">🎉 First Visit Exclusive Offer</strong><br><br>Book any service today and mention code <b>SAKHI10</b> on Telegram for priority doorstep slot!</div>
+<button class="btn-3d" style="width:100%;margin-bottom:18px" onclick="openView('bookView')">🎁 Claim Offer & Book</button>
+</div>
+<div id="bookView" class="view">
+<div class="page-header"><button class="back-btn" onclick="openView('homeView')">← Back</button><div class="page-title">🌷 Book Appointment</div></div>
+<div class="form-group"><label>Your Name</label><input type="text" id="custName" class="form-control" placeholder="Enter your full name"></div>
+<div class="form-group"><label>Tap to Select Service</label>
