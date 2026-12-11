@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment - Sakhi Wellness Studio</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #24072b, #3d0c49);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+  }
+  .container {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #b565d8;
+    border-radius: 20px;
+    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+  h2 {
+    text-align: center;
+    color: #f3c6ff;
+    margin-bottom: 5px;
+  }
+  p.sub {
+    text-align: center;
+    font-size: 13px;
+    color: #d8a7e8;
+    margin-bottom: 15px;
+  }
+  /* डिजिटल घड़ी का डिज़ाइन */
+  .digital-watch {
+    background: linear-gradient(145deg, #1a0321, #32083d);
+    border: 2px solid #d66efd;
+    border-radius: 15px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 0 15px rgba(214, 110, 253, 0.3);
+  }
+  .watch-time {
+    font-size: 26px;
+    font-weight: bold;
+    color: #f8d7ff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #d66efd;
+  }
+  .watch-date {
+    font-size: 12px;
+    color: #d8a7e8;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #f3c6ff;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #9b4dca;
+    background: #2b0933;
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  /* WhatsApp स्टाइल +91 मोबाइल इनपुट बॉक्स */
+  .phone-group {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    background: #2b0933;
+    border: 1px solid #9b4dca;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .country-code {
+    background: #3d0c49;
+    color: #f3c6ff;
+    padding: 10px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    border-right: 1px solid #9b4dca;
+    user-select: none;
+  }
+  .phone-group input {
+    border: none;
+    margin-top: 0;
+    border-radius: 0;
+    flex: 1;
+    outline: none;
+  }
+  .datetime-row {
+    display: flex;
+    gap: 10px;
+  }
+  .datetime-row div {
+    flex: 1;
+  }
+  .loc-btn {
+    background: #8e2de2;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .submit-btn {
+    background: linear-gradient(90deg, #d66efd, #9b4dca);
+    color: #1a0220;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 25px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #d8a7e8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🌸 Book Appointment</h2>
+  <p class="sub">Premium Home Visit in Gorakhpur</p>
+
+  <!-- डिजिटल वॉच -->
+  <div class="digital-watch">
+    <div class="watch-time" id="liveTime">00:00:00 AM</div>
+    <div class="watch-date" id="liveDate">Loading Date...</div>
+  </div>
+
+  <form id="bookingForm">
+    <label>Full Name *</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label>Mobile Number (WhatsApp) *</label>
+    <div class="phone-group">
+      <span class="country-code">🇮🇳 +91</span>
+      <input type="tel" id="phone" placeholder="98765 43210" maxlength="10" pattern="[0-9]{10}" required>
+    </div>
+
+    <label>Select Service *</label>
+    <select id="service" required>
+      <option value="">-- Choose a Service --</option>
+      <option value="Full Body Spa">Full Body Spa</option>
+      <option value="Facial & Cleanup">Facial & Cleanup</option>
+      <option value="Hair Spa & Care">Hair Spa & Care</option>
+      <option value="Bridal / Party Package">Bridal / Party Package</option>
+    </select>
+
+    <!-- डेट और टाइम चुनने का विकल्प -->
+    <div class="datetime-row">
+      <div>
+        <label>Select Date *</label>
+        <input type="date" id="date" required>
+      </div>
+      <div>
+        <label>Select Time *</label>
+        <input type="time" id="time" required>
+      </div>
+    </div>
+
+    <label>Complete Address (Gorakhpur) *</label>
+    <textarea id="address" rows="2" placeholder="House no., Street, Landmark..." required></textarea>
+
+    <label>Live Location</label>
+    <input type="text" id="location" placeholder="Click button below to fetch GPS" readonly>
+    <button type="button" class="loc-btn" onclick="getLocation()">📍 Share Current Live Location</button>
+
+    <button type="submit" class="submit-btn">Confirm Booking via WhatsApp</button>
+  </form>
+
+  <a href="index.html" class="back-link">← Back to Home</a>
+</div>
+
+<script>
+  // लाइव डिजिटल घड़ी का फंक्शन
+  function updateClock() {
+    const now = new Date();
+    const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+    const dateOptions = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+    
+    document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', timeOptions);
+    document.getElementById('liveDate').textContent = now.toLocaleDateString('en-US', dateOptions);
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // करंट लाइव लोकेशन निकालने का फंक्शन
+  function getLocation() {
+    const locInput = document.getElementById("location");
+    if (navigator.geolocation) {
+      locInput.value = "Fetching location...";
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          locInput.value = `https://google.com{lat},${lon}`;
+        },
+        function() {
+          locInput.value = "Permission denied. Please type address.";
+        }
+      );
+    } else {
+      locInput.value = "GPS not supported on this browser.";
+    }
+  }
+
+  // व्हाट्सएप पर बुकिंग भेजने का फंक्शन
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const service = document.getElementById("service").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const address = document.getElementById("address").value;
+    const location = document.getElementById("location").value || "Not shared";
+
+    // अपना व्हाट्सएप नंबर यहाँ डालें (91 के साथ)
+    const studioNumber = "919876543210"; 
+
+    const message = `*New Appointment - Sakhi Wellness Studio*%0A%0A` +
+                    `*Name:* ${name}%0A` +
+                    `*Mobile:* +91 ${phone}%0A` +
+                    `*Service:* ${service}%0A` +
+                    `*Date:* ${date}%0A` +
+                    `*Time:* ${time}%0A` +
+                    `*Address:* ${address}%0A` +
+                    `*Live Location:* ${location}`;
+
+    window.open(`https://wa.me{studioNumber}?text=${message}`, "_blank");
+  });
+</script>
+
+</body>
+</html>
