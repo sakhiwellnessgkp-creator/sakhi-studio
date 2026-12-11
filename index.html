@@ -4,104 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Sakhi Wellness Studio</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 50% 0%,#5A1873 0%,#14021C 100%);color:#FFF;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:14px;overflow-x:hidden;perspective:1200px}
-.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.particle{position:absolute;background:radial-gradient(circle,rgba(240,155,240,.75) 0%,transparent 70%);border-radius:50%;animation:floatUp 9s infinite linear}
-@keyframes floatUp{0%{transform:translateY(110vh) scale(.4);opacity:0}50%{opacity:.9}100%{transform:translateY(-10vh) scale(1.3);opacity:0}}
-.app-shell{position:relative;z-index:1;width:100%;max-width:410px;background:linear-gradient(155deg,rgba(72,22,92,.9) 0%,rgba(25,4,34,.96) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid rgba(240,155,240,.5);border-radius:30px;padding:26px 20px;box-shadow:0 30px 65px rgba(0,0,0,.8),0 0 25px rgba(224,123,224,.25),inset 0 1px 2px rgba(255,255,255,.4);transform-style:preserve-3d;transition:transform .15s ease-out}
-.status-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(240,155,240,.35);padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;color:#F8BBD0;margin-bottom:14px}
-.dot{width:7px;height:7px;background:#00E676;border-radius:50%;box-shadow:0 0 10px #00E676;animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
-.flower-spin{display:inline-block;animation:spin 10s linear infinite}
-@keyframes spin{100%{transform:rotate(360deg)}}
-.brand-title{font-size:26px;font-weight:800;letter-spacing:1.5px;text-shadow:0 4px 18px rgba(224,123,224,.7)}
-.sub-title{font-size:14px;font-weight:700;letter-spacing:3px;color:#F3E5F5;margin-top:4px}
-.location{font-size:12px;letter-spacing:1.5px;color:#E1BEE7;margin-top:8px}
-.tagline{font-size:10px;font-weight:700;letter-spacing:2.5px;color:#CE93D8;padding:12px 0 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:18px}
+body{background:radial-gradient(circle at 50% 0%,#5A1873 0%,#14021C 100%);color:#FFF;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:14px}
+.app{width:100%;max-width:410px;background:linear-gradient(155deg,#48165C 0%,#190422 100%);border:1.5px solid rgba(240,155,240,.5);border-radius:30px;padding:26px 20px;box-shadow:0 30px 65px rgba(0,0,0,.8),0 0 25px rgba(224,123,224,.25)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(240,155,240,.35);padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;color:#F8BBD0;margin-bottom:12px}
+.dot{width:7px;height:7px;background:#00E676;border-radius:50%;box-shadow:0 0 8px #00E676}
+.title{font-size:26px;font-weight:800;letter-spacing:1.5px;text-shadow:0 4px 15px rgba(224,123,224,.7)}
+.sub{font-size:14px;font-weight:700;letter-spacing:3px;color:#F3E5F5;margin-top:4px}
+.loc{font-size:12px;letter-spacing:1.5px;color:#E1BEE7;margin-top:8px}
+.tag{font-size:10px;font-weight:700;letter-spacing:2.5px;color:#CE93D8;padding:12px 0 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:18px}
 .view{display:none}
 .view.active{display:block}
-.welcome{font-size:21px;font-weight:700;margin-bottom:6px;text-align:center}
-.desc-main{font-size:13.5px;color:#F3E5F5;margin-bottom:6px;text-align:center}
-.desc-sub{font-size:11.5px;color:#D1C4E9;margin-bottom:22px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:22px}
-.btn-3d{position:relative;overflow:hidden;background:linear-gradient(180deg,#F3A1F3 0%,#C44ED4 100%);color:#1A0321;border:none;font-weight:700;font-size:12.5px;padding:14px 8px;border-radius:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 #761D85,0 10px 20px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.75)}
-.btn-3d:active{transform:translateY(4px);box-shadow:0 1px 0 #761D85,0 4px 10px rgba(0,0,0,.4)}
-.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.back-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#FFF;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
-.page-title{font-size:17px;font-weight:700;color:#F8BBD0}
-.service-item{background:rgba(255,255,255,.08);border:1px solid rgba(240,155,240,.3);border-radius:16px;padding:12px 14px;margin-bottom:10px;text-align:left;display:flex;justify-content:space-between;align-items:center}
-.service-item h4{font-size:14px;color:#FFF;margin-bottom:3px}
-.service-item p{font-size:11.5px;color:#D1C4E9}
-.price-tag{background:linear-gradient(135deg,#F3A1F3,#C44ED4);color:#1A0321;font-weight:800;font-size:13px;padding:6px 12px;border-radius:12px;white-space:nowrap}
-.info-box{background:rgba(255,255,255,.08);border:1px solid rgba(240,155,240,.3);border-radius:16px;padding:14px;margin-bottom:14px;text-align:left;font-size:13px;line-height:1.6;color:#F3E5F5}
-.form-group{margin-bottom:12px;text-align:left}
-.form-group label{display:block;font-size:11.5px;color:#E1BEE7;margin-bottom:5px;font-weight:600}
-.form-control{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(240,155,240,.45);border-radius:12px;padding:11px 12px;color:#FFF;font-size:13px;outline:none}
-.footer-note{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#E1BEE7;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);text-align:center}
-.srv-opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(240,155,240,.35);color:#FFF;padding:10px 12px;border-radius:12px;margin-bottom:6px;font-size:12.5px;cursor:pointer}
-.srv-opt.selected{background:linear-gradient(135deg,#F3A1F3,#C44ED4);color:#1A0321;font-weight:700;border-color:#FFF}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
+.btn{position:relative;overflow:hidden;background:linear-gradient(180deg,#F3A1F3 0%,#C44ED4 100%);color:#1A0321;border:none;font-weight:700;font-size:12.5px;padding:14px 8px;border-radius:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 #761D85,0 10px 20px rgba(0,0,0,.5);text-decoration:none}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-25deg);animation:sh 4s infinite;pointer-events:none}
+@keyframes sh{0%{left:-120%}22%{left:160%}100%{left:160%}}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #761D85}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.back{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#FFF;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
+.srv{background:rgba(255,255,255,.08);border:1px solid rgba(240,155,240,.3);border-radius:16px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.prc{background:#F3A1F3;color:#1A0321;font-weight:800;font-size:13px;padding:6px 12px;border-radius:12px}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(240,155,240,.3);border-radius:16px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.6}
+.inp{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(240,155,240,.45);border-radius:12px;padding:11px;color:#FFF;font-size:13px;margin:6px 0 12px;outline:none}
+.opt{background:rgba(255,255,255,.1);border:1px solid rgba(240,155,240,.35);padding:10px;border-radius:12px;margin-bottom:6px;font-size:12.5px;cursor:pointer}
+.opt.on{background:#F3A1F3;color:#1A0321;font-weight:700}
+.ftr{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#E1BEE7;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);text-align:center}
 </style>
 </head>
-<body>
-<div class="particles" id="particles"></div>
-<div class="app-shell" id="tiltCard">
+<body data-s="1. Head Relaxation – ₹299">
+<div class="app">
 <div style="text-align:center">
-<div class="status-pill"><span class="dot"></span> HOME VISIT AVAILABLE NOW</div>
-<div class="brand-title"><span class="flower-spin">🌸</span> SAKHI <span class="flower-spin">🌸</span></div>
-<div class="sub-title">WELLNESS STUDIO</div>
-<div class="location">📍 GORAKHPUR</div>
-<div class="tagline">LUXURY • COMFORT • CARE</div>
+<div class="pill"><span class="dot"></span> HOME VISIT AVAILABLE NOW</div>
+<div class="title">🌸 SAKHI 🌸</div>
+<div class="sub">WELLNESS STUDIO</div>
+<div class="loc">📍 GORAKHPUR</div>
+<div class="tag">LUXURY • COMFORT • CARE</div>
 </div>
-<div id="homeView" class="view active">
-<div class="welcome">Welcome, Beautiful! 🌸</div>
-<div class="desc-main">Your personal wellness experience begins here. ✨</div>
-<div class="desc-sub">Premium Home Visit Wellness Services in Gorakhpur.</div>
+
+<div id="v1" class="view active">
+<div style="text-align:center;font-size:21px;font-weight:700;margin-bottom:6px">Welcome, Beautiful! 🌸</div>
+<div style="text-align:center;font-size:13px;color:#F3E5F5;margin-bottom:4px">Your personal wellness experience begins here. ✨</div>
+<div style="text-align:center;font-size:11.5px;color:#D1C4E9">Premium Home Visit Wellness Services in Gorakhpur.</div>
 <div class="grid">
-<div class="btn-3d" onclick="openView('bookView')">🌷 Book Appointment</div>
-<div class="btn-3d" onclick="openView('servicesView')">💆‍♀️ Our Services</div>
-<div class="btn-3d" onclick="openView('servicesView')">💎 Price & Packages</div>
-<div class="btn-3d" onclick="openView('homeVisitView')">📍 Home Visit</div>
-<div class="btn-3d" onclick="directChat('Hello! Mujhe apni booking ka status check karna hai.')">📑 My Booking</div>
-<div class="btn-3d" onclick="directChat('Hello Sakhi Wellness Studio! Mujhe enquiry karni hai.')">💌 Contact Us</div>
-<div class="btn-3d" onclick="openView('offersView')">⭐ Special Offers</div>
-<div class="btn-3d" onclick="directChat('Hello! Mujhe help aur support chahiye.')">🌺 Help & Support</div>
+<div class="btn" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v5').classList.add('active')">🌷 Book Appointment</div>
+<div class="btn" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v2').classList.add('active')">💆‍♀️ Our Services</div>
+<div class="btn" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v2').classList.add('active')">💎 Price & Packages</div>
+<div class="btn" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v3').classList.add('active')">📍 Home Visit</div>
+<a class="btn" href="https://t.me.">📑 My Booking</a>
+<a class="btn" href="https://t.me.">💌 Contact Us</a>
+<div class="btn" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v4').classList.add('active')">⭐ Special Offers</div>
+<a class="btn" href="https://t.me.">🌺 Help & Support</a>
 </div>
 </div>
-<div id="servicesView" class="view">
-<div class="page-header"><div class="back-btn" onclick="openView('homeView')">← Back</div><div class="page-title">💆‍♀️ Services & Rates</div></div>
-<div class="service-item"><div><h4>1. Head Relaxation</h4><p>Soothing head & scalp stress relief</p></div><div class="price-tag">₹299</div></div>
-<div class="service-item"><div><h4>2. Foot Relaxation</h4><p>Calming foot pressure & tired-feet care</p></div><div class="price-tag">₹299</div></div>
-<div class="service-item"><div><h4>3. Back & Shoulder</h4><p>Deep tension release for upper body</p></div><div class="price-tag">₹499</div></div>
-<div class="service-item"><div><h4>4. Relaxation Session</h4><p>Complete full-comfort signature session</p></div><div class="price-tag">₹999</div></div>
-<div class="btn-3d" style="width:100%;margin-top:8px;margin-bottom:18px" onclick="openView('bookView')">🌷 Book Appointment Now</div>
+
+<div id="v2" class="view">
+<div class="hdr"><div class="back" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v1').classList.add('active')">← Back</div><b>💆‍♀️ Services & Rates</b></div>
+<div class="srv"><div><b>1. Head Relaxation</b><br><small>Soothing head & scalp relief</small></div><div class="prc">₹299</div></div>
+<div class="srv"><div><b>2. Foot Relaxation</b><br><small>Calming foot pressure care</small></div><div class="prc">₹299</div></div>
+<div class="srv"><div><b>3. Back & Shoulder</b><br><small>Deep upper body relief</small></div><div class="prc">₹499</div></div>
+<div class="srv"><div><b>4. Relaxation Session</b><br><small>Complete signature session</small></div><div class="prc">₹999</div></div>
+<div class="btn" style="margin:10px 0 18px" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v5').classList.add('active')">🌷 Book Appointment Now</div>
 </div>
-<div id="homeVisitView" class="view">
-<div class="page-header"><div class="back-btn" onclick="openView('homeView')">← Back</div><div class="page-title">📍 Home Visit Info</div></div>
-<div class="info-box"><strong style="color:#F8BBD0">100% Safe & Hygienic Home Service</strong><br><br>• Trained & Verified Professionals<br>• Fresh Disposable Sheets & Premium Oils<br>• Doorstep Service Across Gorakhpur<br>• Timing: 10:00 AM – 8:00 PM</div>
-<div class="btn-3d" style="width:100%;margin-bottom:18px" onclick="openView('bookView')">📍 Schedule Home Visit</div>
+
+<div id="v3" class="view">
+<div class="hdr"><div class="back" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v1').classList.add('active')">← Back</div><b>📍 Home Visit Info</b></div>
+<div class="box"><b>100% Safe & Hygienic Home Service</b><br><br>• Trained & Verified Professionals<br>• Fresh Disposable Sheets & Premium Oils<br>• Doorstep Service Across Gorakhpur<br>• Timing: 10:00 AM – 8:00 PM</div>
+<div class="btn" style="margin-bottom:18px" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v5').classList.add('active')">📍 Schedule Home Visit</div>
 </div>
-<div id="offersView" class="view">
-<div class="page-header"><div class="back-btn" onclick="openView('homeView')">← Back</div><div class="page-title">⭐ Special Offers</div></div>
-<div class="info-box"><strong style="color:#FFD700">🎉 First Visit Exclusive Offer</strong><br><br>Book any service today and mention code <b>SAKHI10</b> on Telegram for priority doorstep slot!</div>
-<div class="btn-3d" style="width:100%;margin-bottom:18px" onclick="openView('bookView')">🎁 Claim Offer & Book</div>
+
+<div id="v4" class="view">
+<div class="hdr"><div class="back" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v1').classList.add('active')">← Back</div><b>⭐ Special Offers</b></div>
+<div class="box"><b style="color:#FFD700">🎉 First Visit Exclusive Offer</b><br><br>Book any service today and mention code <b>SAKHI10</b> on Telegram for priority doorstep slot!</div>
+<div class="btn" style="margin-bottom:18px" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v5').classList.add('active')">🎁 Claim Offer & Book</div>
 </div>
-<div id="bookView" class="view">
-<div class="page-header"><div class="back-btn" onclick="openView('homeView')">← Back</div><div class="page-title">🌷 Book Appointment</div></div>
-<div class="form-group"><label>Your Name</label><input type="text" id="custName" class="form-control" placeholder="Enter your full name"></div>
-<div class="form-group"><label>Tap to Select Service</label>
-<div class="srv-opt selected" onclick="pickSrv(this,'1. Head Relaxation – ₹299')">1. Head Relaxation – ₹299</div>
-<div class="srv-opt" onclick="pickSrv(this,'2. Foot Relaxation – ₹299')">2. Foot Relaxation – ₹299</div>
-<div class="srv-opt" onclick="pickSrv(this,'3. Back & Shoulder – ₹499')">3. Back & Shoulder – ₹499</div>
-<div class="srv-opt" onclick="pickSrv(this,'4. Relaxation Session – ₹999')">4. Relaxation Session – ₹999</div>
+
+<div id="v5" class="view">
+<div class="hdr"><div class="back" onclick="document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v1').classList.add('active')">← Back</div><b>🌷 Book Appointment</b></div>
+<small>Your Name</small>
+<input type="text" id="nm" class="inp" placeholder="Enter your name">
+<small>Tap to Select Service</small>
+<div style="margin:6px 0 12px">
+<div class="opt on" onclick="document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));this.classList.add('on');document.body.dataset.s=this.innerText">1. Head Relaxation – ₹299</div>
+<div class="opt" onclick="document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));this.classList.add('on');document.body.dataset.s=this.innerText">2. Foot Relaxation – ₹299</div>
+<div class="opt" onclick="document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));this.classList.add('on');document.body.dataset.s=this.innerText">3. Back & Shoulder – ₹499</div>
+<div class="opt" onclick="document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));this.classList.add('on');document.body.dataset.s=this.innerText">4. Relaxation Session – ₹999</div>
 </div>
-<div class="form-group"><label>Preferred Date, Time & Area in Gorakhpur</label><input type="text" id="custArea" class="form-control" placeholder="e.g. Tomorrow 4 PM, Golghar"></div>
-<div class="btn-3d" style="width:100%;margin-top:6px;margin-bottom:18px" onclick="sendBooking()">🚀 Confirm Booking on Telegram</div>
+<small>Preferred Date, Time & Area in Gorakhpur</small>
+<input type="text" id="ar" class="inp" placeholder="e.g. Tomorrow 4 PM, Golghar">
+<div class="btn" style="margin:6px 0 18px" onclick="window.location.href='https://t.me('🌸 New Booking 🌸\nName: '+(document.getElementById('nm').value||'Guest')+'\nService: '+document.body.dataset.s+'\nArea: '+(document.getElementById('ar').value||'Gorakhpur'))">🚀 Confirm Booking on Telegram</div>
 </div>
-<div class="footer-note">✧ EXCLUSIVELY IN GORAKHPUR ✧</div>
+
+<div class="ftr">✧ EXCLUSIVELY IN GORAKHPUR ✧</div>
 </div>
-<script>
-const BOT_USERNAME="SakhiWellnessGorakhpurBot",tg=window.Telegram.WebApp;tg.expand();
-let chosenService="1. Head Relaxation – ₹299";
+</body>
+</html>
