@@ -3,163 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakhi Wellness Studio - Gorakhpur</title>
+<meta name="theme-color" content="#210d32">
+<title>Sakhi Wellness Studio | Gorakhpur Home Visit</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    background: linear-gradient(180deg, #2b0836 0%, #1a0422 100%);
-    color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 15px;
-  }
-  .card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(214, 110, 253, 0.4);
-    border-radius: 30px;
-    padding: 28px 20px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.8px;
-    margin-bottom: 18px;
-    color: #e8c7f5;
-  }
-  .dot {
-    height: 8px;
-    width: 8px;
-    background-color: #2ecc71;
-    border-radius: 50%;
-    display: inline-block;
-  }
-  h1 {
-    font-size: 28px;
-    letter-spacing: 2px;
-    margin-bottom: 4px;
-    color: #ffffff;
-  }
-  .subtitle {
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #e5b8f4;
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-  .location {
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #d8a7e8;
-    margin-bottom: 12px;
-  }
-  .tagline {
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    color: #b884cc;
-    margin-bottom: 18px;
-  }
-  hr {
-    border: none;
-    height: 1px;
-    background: rgba(214, 110, 253, 0.25);
-    margin: 18px 0;
-  }
-  .welcome {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #ffffff;
-  }
-  .desc {
-    font-size: 13px;
-    color: #e0bce8;
-    line-height: 1.5;
-    margin-bottom: 22px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .btn {
-    background: linear-gradient(180deg, #df8cf7 0%, #a543cc 100%);
-    color: #14021a;
-    text-decoration: none;
-    padding: 14px 10px;
-    border-radius: 25px;
-    font-size: 13.5px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s;
-  }
-  .btn:active {
-    transform: scale(0.96);
-  }
-  .footer-text {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #d8a7e8;
-    margin-top: 10px;
-  }
+:root{--plum:#210d32;--plum2:#351047;--orchid:#bd4bdb;--pink:#ff72bd;--pearl:#fff8ff;--muted:#cbbbd2;--gold:#e9c77a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#160a20;color:var(--pearl);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(25,8,36,.88);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.12em;color:#fff}.brand small{display:block;font-size:10px;letter-spacing:.28em;color:var(--pink);font-weight:700}.navlinks{display:flex;gap:22px;font-size:13px;color:#eadced}.navlinks a:hover{color:var(--pink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 20px;background:linear-gradient(110deg,var(--orchid),var(--pink));color:#210d32;font-weight:800;cursor:pointer;box-shadow:0 8px 30px #bd4bdb40}.btn.secondary{background:#ffffff10;color:#fff;border:1px solid #ffffff30;box-shadow:none}.btn.small{padding:9px 15px;font-size:13px}
+.hero{padding:70px 0 54px;background:radial-gradient(ellipse at 80% 10%,#a93bc44a,transparent 38%),radial-gradient(ellipse at 10% 70%,#e95ba32a,transparent 35%),linear-gradient(135deg,#210d32,#17091f)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,#fff,var(--pink),#d99cff);background-clip:text;color:transparent}.hero p{color:#ddcfe3;max-width:620px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.chip{border:1px solid #ffffff26;background:#ffffff0b;border-radius:30px;padding:7px 12px;color:#f2dff7;font-size:12px}
+.clock-card{border:1px solid #ffffff2b;border-radius:28px;padding:26px;background:linear-gradient(145deg,#ffffff19,#ffffff06);box-shadow:0 25px 80px #0005;position:relative;overflow:hidden}.clock-card:before{content:"";position:absolute;width:220px;height:220px;background:#d84fff30;filter:blur(50px);right:-50px;top:-80px}.clock-label{font-size:11px;letter-spacing:.25em;color:var(--gold);font-weight:800}.clock{position:relative;font-variant-numeric:tabular-nums;font-size:clamp(42px,6vw,65px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 12px #ff72bd,0 0 35px #bd4bdb;white-space:nowrap}.clock .ampm{font-size:15px;color:#ffc4e4;letter-spacing:.12em}.clock-date{color:#e4cfe9;font-size:14px;margin-top:5px}.clock-line{height:1px;background:linear-gradient(90deg,transparent,#ff72bd,transparent);margin:20px 0}.clock-note{font-size:12px;color:#cdbbd5}
+section{padding:66px 0}.section-head{text-align:center;margin-bottom:32px}.section-head .eyebrow{color:var(--pink)}h2{font-size:clamp(27px,4vw,40px);margin:7px 0 10px}.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#ffffff10,#ffffff06);border:1px solid #ffffff1c;border-radius:20px;padding:22px}.card .icon{font-size:25px}.card h3{margin:9px 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.price{color:var(--gold);font-weight:800;margin-top:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.feature{display:flex;gap:13px;padding:17px;border-radius:16px;background:#ffffff09;border:1px solid #ffffff17}.feature b{display:block}.feature span{font-size:13px;color:var(--muted)}
+.booking-area{background:linear-gradient(180deg,#24102f,#1b0b25)}.booking-grid{display:grid;grid-template-columns:1fr .8fr;gap:22px;align-items:start}.panel{background:#ffffff0b;border:1px solid #ffffff20;border-radius:22px;padding:24px}.panel h3{margin-top:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:#ead9ef;font-weight:700}input,select,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #ffffff2b;background:#190b24;color:#fff;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--pink)}select option{background:#210d32}textarea{min-height:85px;resize:vertical}.hint{font-size:11px;color:#bda9c5}.payment-options{display:flex;gap:10px;flex-wrap:wrap}.pay-option{display:flex;align-items:center;gap:7px;background:#ffffff0c;border:1px solid #ffffff26;border-radius:12px;padding:10px 12px;font-size:13px}.pay-option input{width:auto;accent-color:var(--pink)}.notice{padding:13px;border-radius:13px;background:#ff72bd12;border:1px solid #ff72bd40;color:#f6dced;font-size:12px;margin:15px 0}.summary-list{padding:0;list-style:none;margin:12px 0}.summary-list li{padding:10px 0;border-bottom:1px solid #ffffff15;color:#e5d5eb;font-size:13px}.summary-list li:last-child{border:0}
+footer{padding:35px 0;border-top:1px solid #ffffff18;text-align:center;color:#bca9c5;font-size:12px}.footer-brand{font-weight:900;letter-spacing:.18em;color:#fff;margin-bottom:6px}.sticky-wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#082b16;border-radius:999px;padding:13px 18px;font-weight:900;box-shadow:0 8px 30px #0006}
+.admin{display:none}.admin.show{display:block}.admin-list{display:grid;gap:10px}.booking-item{padding:13px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;font-size:13px}.admin-tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+@media(max-width:800px){.hero-grid,.booking-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.hero{padding-top:48px}}
+@media(max-width:540px){.cards,.feature-grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{height:66px}.clock-card{padding:21px}.clock{font-size:43px}.hero h1{font-size:42px}.panel{padding:18px}}
 </style>
 </head>
 <body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">SAKHI <small>WELLNESS STUDIO</small></a>
+  <nav class="navlinks"><a href="#services">Services</a><a href="#features">Features</a><a href="#booking">Book Now</a><a href="#contact">Contact</a></nav>
+  <a class="btn small" href="#booking">Book Appointment</a>
+</div></header>
 
-<div class="card">
-  <div class="badge"><span class="dot"></span> HOME VISIT AVAILABLE NOW</div>
-
-  <h1>🌸 SAKHI 🌸</h1>
-  <div class="subtitle">WELLNESS STUDIO</div>
-  <div class="location">📍 GORAKHPUR</div>
-  <div class="tagline">LUXURY • COMFORT • CARE</div>
-
-  <hr>
-
-  <div class="welcome">Welcome, Beautiful! 🌸</div>
-  <p class="desc">
-    Your personal wellness experience begins here. ✨<br>
-    Premium Home Visit Wellness Services in Gorakhpur.
-  </p>
-
-  <div class="grid">
-    <!-- यह बटन सीधे booking.html खोलेगा -->
-    <a href="booking.html" class="btn">🌷 Book Appointment</a>
-    <a href="services.html" class="btn">💁‍♀️ Our Services</a>
-    <a href="prices.html" class="btn">💎 Price & Packages</a>
-    <a href="homevisit.html" class="btn">📍 Home Visit</a>
-    <a href="mybooking.html" class="btn">📑 My Booking</a>
-    <a href="contact.html" class="btn">💌 Contact Us</a>
-    <a href="offers.html" class="btn">⭐ Special Offers</a>
-    <a href="support.html" class="btn">🌺 Help & Support</a>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Luxury • Comfort • Care</div>
+    <h1>Wellness, delivered<br><span>to your doorstep.</span></h1>
+    <p>Professional home-visit massage and relaxation services in <b>Gorakhpur</b>. Choose your service, select an available appointment time and book online or through WhatsApp.</p>
+    <div class="hero-actions"><a class="btn" href="#booking">🌸 Book a Home Visit</a><a class="btn secondary" id="heroWa" href="#contact">💬 WhatsApp Booking</a></div>
+    <div class="chips"><span class="chip">🏠 Gorakhpur Home Visits</span><span class="chip">📱 UPI or Cash</span><span class="chip">🔒 Privacy & Comfort</span></div>
   </div>
+  <aside class="clock-card">
+    <div class="clock-label">GORAKHPUR • INDIA STANDARD TIME</div>
+    <div class="clock" id="digitalClock">--:--:-- <span class="ampm">IST</span></div>
+    <div class="clock-date" id="clockDate">Loading date…</div>
+    <div class="clock-line"></div>
+    <div class="clock-note">✦ Live digital clock · India Standard Time (IST)</div>
+  </aside>
+</div></section>
 
-  <hr>
+<section id="services"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Personal wellness</div><h2>Our Services</h2><p>Choose a session that suits your comfort and schedule.</p></div>
+  <div class="cards">
+    <article class="card"><div class="icon">🌿</div><h3>Head Relaxation</h3><p>A calming relaxation session focused on the head.</p><div class="price">₹299 · 30 minutes</div></article>
+    <article class="card"><div class="icon">🦶</div><h3>Foot Relaxation</h3><p>A soothing session for tired feet.</p><div class="price">₹299 · 30 minutes</div></article>
+    <article class="card"><div class="icon">💆</div><h3>Back & Shoulder</h3><p>Focused relaxation for the back and shoulders.</p><div class="price">₹499 · 45 minutes</div></article>
+    <article class="card"><div class="icon">🌸</div><h3>Relaxation Session</h3><p>A full relaxation experience in the comfort of home.</p><div class="price">₹699 · 60 minutes</div></article>
+    <article class="card"><div class="icon">✨</div><h3>Custom Enquiry</h3><p>Ask about a suitable session and availability.</p><div class="price">Contact us on WhatsApp</div></article>
+    <article class="card"><div class="icon">🏡</div><h3>Home Visit Service</h3><p>Appointments at your address in Gorakhpur. Travel charges, if any, confirmed before booking.</p><div class="price">Advance appointment required</div></article>
+  </div>
+</div></section>
 
-  <div class="footer-text">✧ EXCLUSIVELY IN GORAKHPUR ✧</div>
-</div>
+<section id="features"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Simple • Smooth • Reliable</div><h2>Portal Features</h2><p>Easy for customers. Fully managed by the owner.</p></div>
+  <div class="feature-grid">
+    <div class="feature"><div>📅</div><div><b>Appointment Requests</b><span>Customers can select a date and preferred time. The owner confirms availability.</span></div></div>
+    <div class="feature"><div>🏠</div><div><b>Gorakhpur Home Visits</b><span>Home-visit address and map location can be shared with the booking request.</span></div></div>
+    <div class="feature"><div>💬</div><div><b>WhatsApp Booking Support</b><span>One-tap WhatsApp enquiry and booking request with service and customer details.</span></div></div>
+    <div class="feature"><div>💳</div><div><b>UPI or Cash Payment</b><span>Choose UPI payment or cash after service. Payment status is tracked by the owner.</span></div></div>
+    <div class="feature"><div>🔔</div><div><b>Booking Updates</b><span>Booking request summary and confirmation workflow. Automated SMS/email needs service integration.</span></div></div>
+    <div class="feature"><div>🖥️</div><div><b>Single Owner Admin</b><span>One owner manages bookings, services, availability, customer requests and payment status.</span></div></div>
+    <div class="feature"><div>📊</div><div><b>Booking Records</b><span>Demo admin view with CSV export for requests saved in this browser.</span></div></div>
+    <div class="feature"><div>🔐</div><div><b>Customer Privacy</b><span>Collect only necessary details and handle customer information confidentially.</span></div></div>
+  </div>
+</div></section>
 
-</body>
-</html>
+<section class="booking-area" id="booking"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Your wellness starts here</div><h2>Request an Appointment</h2><p>Submit your details. Your appointment is not confirmed until the owner contacts you.</p></div>
+  <div class="booking-grid">
+    <form class="panel" id="bookingForm">
+      <h3>🌷 Booking Details</h3>
+      <div class="form-grid">
+        <div class="field"><label for="name">Full name *</label><input id="name" required placeholder="Your name"></div>
+        <div class="field"><label for="phone">Mobile / WhatsApp number *</label><input id="phone" required inputmode="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number"></div>
+        <div class="field"><label for="service">Select service *</label><select id="service" required><option value="">Choose a service</option><option>Head Relaxation — ₹299 / 30 min</option><option>Foot Relaxation — ₹299 / 30 min</option><option>Back & Shoulder — ₹499 / 45 min</option><option>Relaxation Session — ₹699 / 60 min</option><option>Custom Enquiry</option></select></div>
+        <div class="field"><label for="date">Preferred date *</label><input type="date" id="date" required></div>
+        <div class="field"><label for="time">Preferred time *</label><input type="time" id="time" required></div>
+        <div class="field"><label for="area">Area / locality in Gorakhpur *</label><input id="area" required placeholder="Your area"></div>
+        <div class="field full"><label for="address">Complete home visit address *</label><textarea id="address" required placeholder="House / street / landmark"></textarea></div>
+        <div class="field full"><label for="notes">Special instructions (optional)</label><textarea id="notes" placeholder="Any preferences or information you want to share"></textarea></div>
+        <div class="field full"><label>Payment preference *</label><div class="payment-options">
+          <label class="pay-option"><input type="radio" name="payment" value="UPI" required> 📱 UPI</label>
+          <label class="pay-option"><input type="radio" name="payment" value="Cash after service"> 💵 Cash after service</label>
+        </div><span class="hint">UPI payment details will be shared by the owner. Do not send money to an unverified account.</span></div>
+        <div class="field full"><button class="btn" type="submit">Send Booking Request</button><span class="hint">This demo saves requests only in this browser and opens WhatsApp if you add your business number below.</span></div>
+      </div>
+    </form>
+    <aside>
+      <div class="panel"><h3>💬 Book on WhatsApp</h3><p style="color:var(--muted);font-size:13px">Prefer chatting? Send your booking enquiry directly through WhatsApp.</p><a class="btn" id="waBooking" href="#contact">Open WhatsApp Booking</a><div class="notice">Please replace the demo WhatsApp number in the page settings before publishing.</div></div>
+      <div class="panel" style="margin-top:15px"><h3>💳 Payment Choices</h3><ul class="summary-list"><li>📱 UPI — Google Pay, PhonePe, Paytm or another UPI app</li><li>💵 Cash — Pay after the service</li><li>🧾 Payment status recorded by the owner</li></ul></div>
+      <div class="panel" style="margin-top:15px"><h3>🌸 Service Promise</h3><p style="color:var(--muted);font-size:13px">Your Comfort • Your Privacy • Your Wellness. Advance appointment required. Service availability and any travel charges are confirmed before the visit.</p></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="owner"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Owner-operated portal</div><h2>Owner Admin — Demo</h2><p>One person manages the business and personally provides the service.</p></div>
+  <div class="panel">
+    <p style="color:var(--muted);font-size:13px">This preview stores test bookings in this browser only. It is not a secure, cloud-connected admin system.</p>
+    <div class="admin-tools"><button class="btn small" id="showAdmin">Show local demo bookings</button><button class="btn secondary small" id="exportCsv">Export CSV</button><button class="btn secondary small" id="clearBookings">Clear local demo data</button></div>
+    <div class="admin" id="adminPanel"><div class="admin-list" id="bookingList"></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">We are here to help</div><h2>Contact & Booking</h2><p>Gorakhpur, Uttar Pradesh · Home visit by appointment</p><div class="hero-actions" style="justify-content:center"><a class="btn" id="contactWa" href="#booking">💬 WhatsApp Us</a><a class="btn secondary" href="#booking">📅 Request Appointment</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-brand">SAKHI WELLNESS STUDIO</div><div>Luxury • Comfort • Care</div><div style="margin-top:8px">Home Visit Wellness Services · Gorakhpur, Uttar Pradesh</div><div style="margin-top:12px">© <span id="year"></span> Sakhi Wellness Studio</div></div></footer>
+<a class="sticky-wa" id="stickyWa" href="#booking">💬 WhatsApp</a>
+
+<script>
+// IMPORTANT: Replace this with your WhatsApp number including country code, digits only.
+// Example India: 91XXXXXXXXXX
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+function updateClock(){
+  const now=new Date();
+  const time=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).formatToParts(now);
+  const get=t=>time.find(x=>x.type===t)?.value||'';
+  document.getElementById('digitalClock').innerHTML=`${get('hour')}:${get('minute')}:${get('second')} <span class="ampm">${get('dayPeriod').toUpperCase()} IST</span>`;
+  document.getElementById('clockDate').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
+}
+updateClock();setInterval(updateClock,1000);
+document.getElementById('year').textContent=new Date().getFullYear();
+const dateInput=document.getElementById('date');
+const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);dateInput.min=localToday;
+
+function waUrl(message){
+  const number=WHATSAPP_NUMBER.replace(/\D/g,'');
+  if(!number || number==='91XXXXXXXXXX') return null;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+function setWaLinks(){
+  const links=['heroWa','waBooking','contactWa','stickyWa'];
+  links.forEach(id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{const url=waUrl('Hello Sakhi Wellness Studio, I would like to enquire about a home visit appointment in Gorakhpur.');if(url){el.href=url;el.target='_blank';}else{e.preventDefault();alert('Please add your WhatsApp number in the WHATSAPP_NUMBER setting in index.html first.');}});});
+}
+setWaLinks();
+const KEY='sakhi_demo_bookings_v1';
+function readBookings(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function saveBookings(items){localStorage.setItem(KEY,JSON.stringify(items))}
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const payment=document.querySelector('input[name="payment"]:checked');
+ if(!payment){alert('Please select a payment method.');return;}
+ const b={id:Date.now(),name:name.value.trim(),phone:phone.value.trim(),service:service.value,date:dateInput.value,time:document.getElementById('time').value,area:area.value.trim(),address:address.value.trim(),notes:notes.value.trim(),payment:payment.value,status:'Request received'};
+ const items=readBookings();items.unshift(b);saveBookings(items);
+ const msg=`Sakhi Wellness Studio — Home Visit Booking Request\nName: ${b.name}\nMobile: ${b.phone}\nService: ${b.service}\nPreferred date: ${b.date}\nPreferred time: ${b.time}\nArea: ${b.area}\nAddress: ${b.address}\nPayment: ${b.payment}\nNotes: ${b.notes||'None'}\nPlease confirm availability.`;
+ const url=waUrl(msg);
+ alert('Your booking request has been saved in this browser. The appointment is pending owner confirmation.');
+ if(url) window.open(url,'_blank');
+ e.target.reset();dateInput.min=localToday;
+});
+function renderBookings(){
+ const list=document.getElementById('bookingList');const items=readBookings();
+ list.innerHTML='';
+ if(!items.length){list.textContent='No demo bookings saved in this browser yet.';return;}
+ items.forEach(b=>{const div=document.createElement('div');div.className='booking-item';div.textContent=`${b.name} · ${b.service} · ${b.date} ${b.time} · ${b.payment} · ${b.status} · ${b.phone} · ${b.area}`;list.appendChild(div);});
+}
+document.getElementById('showAdmin').addEventListener('click',()=>{document.getElementById('adminPanel').classList.toggle('show');renderBookings();});
+document.getElementById('exportCsv').addEventListener('click',()=>{
+ const items=readBookings();if(!items.length){alert('No demo bookings to export.');return;}
+ const cols=['name','phone','service','date','time','area','address','notes','payment','status'];
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=[cols.join(','),...items.map(b=>cols.map(k=>esc(b[k])).join(','))].join('\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sakhi-bookings-demo.csv';a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('clearBookings').addEventListener('click',()=>{if(confirm('Delete all local demo bookings from this browser?')){localStorage.removeItem(KEY);renderBookings();}});
+</script>
+</body></html>
